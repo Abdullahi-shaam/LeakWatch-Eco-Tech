@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaGuard Eco-Tech | Smart Utility Anomaly & Hidden Leak Detector</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #090d16;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.8) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #e2e8f0;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    .glass-card-critical {
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.35) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 w-full glass-panel border-b border-slate-800/80 px-6 py-3.5">
+    <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
+          <i data-lucide="droplets" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold bg-gradient-to-r from-emerald-300 to-cyan-400 bg-clip-text text-transparent">
+            AquaGuard Eco-Tech
+          </h1>
+          <p class="text-xs text-slate-400">Smart Utility Anomaly & Hidden Leak Detector</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-950/60 border border-rose-500/50 text-rose-300 text-xs font-mono font-bold animate-pulse">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          CRITICAL LEAK DETECTED (280L Daily / 42L Night)
+        </div>
+        <button onclick="window.location.reload()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">
+          Refresh Dashboard
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto p-6 space-y-6">
+
+    <!-- Anomaly Verdict Banner -->
+    <div class="glass-card-critical rounded-3xl p-6 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-start gap-4">
+          <div class="p-3 rounded-2xl bg-rose-500/20 border border-rose-500 text-rose-400">
+            <i data-lucide="siren" class="w-8 h-8"></i>
+          </div>
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-slate-950 font-mono font-black text-xs">
+              CRITICAL ANOMALY VERDICT
+            </span>
+            <h2 class="text-2xl font-extrabold text-white mt-1">
+              Continuous Overnight Leak Detected! (42 L Draw)
+            </h2>
+            <p class="text-xs text-rose-200 mt-1">
+              Overnight continuous flow of 14 L/hr detected between 02:00 and 05:00 AM. 94% probability of toilet flapper valve failure in Master Bath Ensuite.
+            </p>
+          </div>
+        </div>
+
+        <button onclick="confetti()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shrink-0">
+          Acknowledge & Schedule Plumber
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Summary Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      
+      <div class="glass-panel rounded-2xl p-5 space-y-2">
+        <span class="text-xs font-mono text-slate-400 uppercase">Current Daily Consumption</span>
+        <div class="text-3xl font-extrabold font-mono text-white">280 L</div>
+        <p class="text-xs text-rose-400 font-semibold">+180% vs 100L baseline ⚠️</p>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-5 space-y-2">
+        <span class="text-xs font-mono text-slate-400 uppercase">7-Day Baseline Average</span>
+        <div class="text-3xl font-extrabold font-mono text-white">100 L</div>
+        <p class="text-xs text-cyan-400">Normal Household Target</p>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-5 space-y-2 border border-rose-500/40">
+        <span class="text-xs font-mono text-slate-400 uppercase">Overnight Draw (2 AM - 5 AM)</span>
+        <div class="text-3xl font-extrabold font-mono text-rose-400">42 L</div>
+        <p class="text-xs text-rose-300 font-bold">⚠️ Continuous Flow Active</p>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-5 space-y-2">
+        <span class="text-xs font-mono text-slate-400 uppercase">Financial Waste Alert</span>
+        <div class="text-3xl font-extrabold font-mono text-amber-300">$1.55 / wk</div>
+        <p class="text-xs text-slate-400">Est. $80.60/yr water + energy penalty</p>
+      </div>
+
+    </div>
+
+    <!-- Visualizations -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      
+      <div class="lg:col-span-2 glass-panel rounded-3xl p-6">
+        <h3 class="text-lg font-bold text-white mb-4">Daily Consumption vs 7-Day Rolling Baseline</h3>
+        <div class="h-64">
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6">
+        <h3 class="text-lg font-bold text-white mb-4">Overnight Flow (2 AM - 5 AM Signature)</h3>
+        <div class="h-64">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    // Line Chart
+    const ctxLine = document.getElementById('lineChart').getContext('2d');
+    new Chart(ctxLine, {
+      type: 'line',
+      data: {
+        labels: ['Jul 26', 'Jul 28', 'Jul 30', 'Aug 01', 'Aug 03', 'Aug 05', 'Aug 07', 'Today'],
+        datasets: [
+          {
+            label: 'Daily Consumption (L)',
+            data: [98, 92, 95, 115, 140, 230, 275, 280],
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+            fill: true,
+            tension: 0.3
+          },
+          {
+            label: 'Baseline (L)',
+            data: [100, 100, 100, 100, 100, 100, 100, 100],
+            borderColor: '#06b6d4',
+            borderDash: [5, 5],
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#94a3b8' } } },
+        scales: {
+          x: { ticks: { color: '#64748b' } },
+          y: { ticks: { color: '#64748b' } }
+        }
+      }
+    });
+
+    // Bar Chart
+    const ctxBar = document.getElementById('barChart').getContext('2d');
+    new Chart(ctxBar, {
+      type: 'bar',
+      data: {
+        labels: ['12 AM', '1 AM', '2 AM', '3 AM', '4 AM', '5 AM', '6 AM'],
+        datasets: [{
+          label: 'Hourly Draw (L)',
+          data: [1.2, 0.8, 14.0, 14.1, 13.9, 14.0, 6.5],
+          backgroundColor: ['#06b6d4', '#06b6d4', '#ef4444', '#ef4444', '#ef4444', '#ef4444', '#06b6d4'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#64748b' } },
+          y: { ticks: { color: '#64748b' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
